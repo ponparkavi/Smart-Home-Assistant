@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f8fafc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html, body, #root { min-height: 100%; }
+
+body { transition: background-color 180ms ease, color 180ms ease; }
+
+.dark body { background: #0f172a; color: #e2e8f0; }
+
+/* Shared dark-theme surfaces for the existing pages. Component-level dark:* utilities
+   still win where a page needs a more specific shade. */
+.dark main .bg-white { background-color: #0f172a; }
+.dark main .bg-slate-50 { background-color: #0f172a; }
+.dark main .bg-slate-100 { background-color: #1e293b; }
+.dark main .border-slate-100 { border-color: #1e293b; }
+.dark main .border-slate-200 { border-color: #334155; }
+.dark main .border-slate-300 { border-color: #475569; }
+.dark main .text-slate-900 { color: #f8fafc; }
+.dark main .text-slate-700 { color: #cbd5e1; }
+.dark main .text-slate-600 { color: #cbd5e1; }
+.dark main .text-slate-500 { color: #94a3b8; }
+.dark main input,
+.dark main select,
+.dark main textarea { background-color: #1e293b; border-color: #475569; color: #f8fafc; }
+.dark main input::placeholder,
+.dark main textarea::placeholder { color: #94a3b8; }
+.dark main .floor-device .bg-white { background-color: #ffffff; }
+
+.floor-plan { background-image: radial-gradient(circle at 1px 1px, rgb(148 163 184 / 0.16) 1px, transparent 0); background-size: 18px 18px; }
+.dark .floor-plan { background-image: radial-gradient(circle at 1px 1px, rgb(148 163 184 / 0.12) 1px, transparent 0); }
+.floor-device { transition: transform 160ms ease; }
+
+.floor-plan-scene { transition: transform 260ms ease, box-shadow 260ms ease; transform-origin: center; }
+.floor-plan-scene-3d { transform: perspective(900px) rotateX(35deg) rotateZ(-6deg) scale(0.92); margin: -1.2rem 0 -1rem; box-shadow: 13px 20px 28px rgb(15 23 42 / 0.24); }
+.floor-plan-scene-3d .floor-device { transform: translate(-50%, -50%) rotateZ(6deg) rotateX(-35deg); }
+.floor-plan-scene-3d .floor-device:hover { transform: translate(-50%, -50%) rotateZ(6deg) rotateX(-35deg) scale(1.08); }
+@media (min-width: 640px) {
+  .floor-plan-scene-3d { transform: perspective(1200px) rotateX(48deg) rotateZ(-26deg) scale(0.84); margin: -3.1rem 0 -2.7rem; box-shadow: 22px 28px 35px rgb(15 23 42 / 0.28); }
+  .floor-plan-scene-3d .floor-device { transform: translate(-50%, -50%) rotateZ(26deg) rotateX(-48deg); }
+  .floor-plan-scene-3d .floor-device:hover { transform: translate(-50%, -50%) rotateZ(26deg) rotateX(-48deg) scale(1.08); }
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}

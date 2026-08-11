@@ -1,0 +1,13 @@
+import { useState, type FormEvent } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+
+import { useAuth } from "../contexts/AuthContext";
+import { login, register } from "../services/auth";
+
+export function LoginPage() {
+  const [email, setEmail] = useState(""); const [password, setPassword] = useState(""); const [name, setName] = useState("");
+  const [mode, setMode] = useState<"login" | "register">("login"); const [error, setError] = useState<string | null>(null); const [loading, setLoading] = useState(false);
+  const { signIn } = useAuth(); const navigate = useNavigate(); const location = useLocation();
+  const submit = async (event: FormEvent) => { event.preventDefault(); setLoading(true); setError(null); try { const result = mode === "login" ? await login(email, password) : await register(email, password, name); signIn(result.access_token, result.user); navigate((location.state as { from?: string } | null)?.from ?? "/dashboard", { replace: true }); } catch { setError("Unable to sign in. Check your details and that the API is available."); } finally { setLoading(false); } };
+  return <main className="grid min-h-screen place-items-center bg-slate-50 p-4"><form onSubmit={submit} className="w-full max-w-md space-y-5 rounded-2xl border border-slate-200 bg-white p-7 shadow-sm"><div><p className="text-sm font-semibold text-blue-600">AI SMART HOME</p><h1 className="mt-2 text-2xl font-semibold">{mode === "login" ? "Welcome back" : "Create your home"}</h1></div>{mode === "register" && <label className="block text-sm font-medium">Name<input value={name} onChange={(e) => setName(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 p-2" required /></label>}<label className="block text-sm font-medium">Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 p-2" required /></label><label className="block text-sm font-medium">Password<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 p-2" minLength={mode === "register" ? 12 : 1} required /></label>{error && <p className="text-sm text-rose-700">{error}</p>}<button disabled={loading} className="w-full rounded-lg bg-blue-600 px-4 py-2 font-medium text-white disabled:opacity-60">{loading ? "Please wait…" : mode === "login" ? "Sign in" : "Create account"}</button><button type="button" onClick={() => setMode(mode === "login" ? "register" : "login")} className="w-full text-sm text-blue-700">{mode === "login" ? "Need an account? Register" : "Already have an account? Sign in"}</button></form></main>;
+}
